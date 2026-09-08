@@ -1,30 +1,49 @@
-
+import Link from "next/link";
 
 const Navbar = () => {
-    return (
-
+  return (
+    <nav className="fixed top-6 left-1/2 -translate-x-1/2 w-[92%] max-w-6xl bg-slate-800/80 backdrop-blur-md border border-slate-700/60 rounded-full h-16 md:h-20 px-6 md:px-8 flex items-center justify-between z-50 shadow-xl shadow-black/20">
       
-        <div className='bg-white h-22.5 w-[90%] rounded-[50px] fixed left-[50%] translate-x-[-50%] top-12 flex pl-11.25 items-center gap-12 justify-between z-10'>
-            <div className='flex w-full items-center gap-12'>
-                <div className="logo font-bold text-4xl tracking-tighter max-xl:text-2xl">
-                    BitTree
-                </div>
-                <div className="names flex max-xl:hidden">
-                    <span className='h-11.75 p-4 flex justify-center items-center rounded-xl hover:bg-[#E9E9E9] cursor-pointer text-[17px] font-[480]'>Products</span>
-                    <span className='h-11.75 p-4 flex justify-center items-center rounded-xl hover:bg-[#E9E9E9] cursor-pointer text-[17px] font-[480]'>Templates</span>
-                    <span className='h-11.75 p-4 flex justify-center items-center rounded-xl hover:bg-[#E9E9E9] cursor-pointer text-[17px] font-[480]'>Marketplace</span>
-                    <span className='h-11.75 p-4 flex justify-center items-center rounded-xl hover:bg-[#E9E9E9] cursor-pointer text-[17px] font-[480]'>Learn</span>
-                    <span className='h-11.75 p-4 flex justify-center items-center rounded-xl hover:bg-[#E9E9E9] cursor-pointer text-[17px] font-[480]'>Pricing</span>
-                </div>
-            </div>
+      {/* Left Section: Logo & Nav Links */}
+      <div className="flex items-center gap-8 md:gap-12">
+        {/* Logo */}
+        <Link href="/" className="logo text-2xl md:text-3xl font-black tracking-tight text-white flex items-center gap-1">
+          BitTree<span className="text-amber-400 text-3xl leading-none">.</span>
+        </Link>
 
-            <div className="login-signup flex items-center pr-3.5 gap-2">
-                <button className='h-15.5 rounded-xl text-black bg-[#e9e9e9a5]  whitespace-nowrap p-6 flex justify-center items-center font-semibold text-lg hover:bg-[#E9E9E9] cursor-pointer max-xl:text-xs max-xl:p-4 shrink-0'>Log in</button>
-                <button className='h-15.5 rounded-4xl text-white bg-[#1E2330] whitespace-nowrap p-6 flex justify-center items-center font-semibold text-lg cursor-pointer max-xl:text-xs max-xl:p-4'>Sign up free</button>
-            </div>
-
+        {/* Navigation Items */}
+        <div className="hidden lg:flex items-center gap-1">
+          {["Products", "Templates", "Marketplace", "Learn", "Pricing"].map((item) => (
+            <a
+              key={item}
+              href={`#${item.toLowerCase()}`}
+              className="px-4 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-700/50 text-sm font-semibold transition-all"
+            >
+              {item}
+            </a>
+          ))}
         </div>
-    )
-}
+      </div>
 
-export default Navbar
+      {/* Right Section: Auth Action Buttons */}
+      <div className="flex items-center gap-2 md:gap-3">
+        <button 
+          type="button" 
+          className="px-4 md:px-5 py-2.5 rounded-xl text-slate-200 hover:text-white hover:bg-slate-700/60 font-semibold text-sm transition-all whitespace-nowrap"
+        >
+          Log in
+        </button>
+
+        <button 
+          type="button" 
+          className="px-5 md:px-6 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm transition-all shadow-md shadow-amber-400/10 active:scale-95 whitespace-nowrap"
+        >
+          Sign up free
+        </button>
+      </div>
+
+    </nav>
+  );
+};
+
+export default Navbar;
