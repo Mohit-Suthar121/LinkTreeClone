@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const Navbar = () => {
   return (
-    <nav className="fixed top-6 left-1/2 -translate-x-1/2 w-[92%] max-w-6xl bg-slate-800/80 backdrop-blur-md border border-slate-700/60 rounded-full h-16 md:h-20 px-6 md:px-8 flex items-center justify-between z-50 shadow-xl shadow-black/20">
+    <nav className="sticky top-6  w-[92%] max-w-6xl bg-slate-800/80 backdrop-blur-md border border-slate-700/60 rounded-full h-16 md:h-20 px-6 md:px-8 flex items-center justify-between z-50 shadow-xl shadow-black/20 ">
       
       {/* Left Section: Logo & Nav Links */}
       <div className="flex items-center gap-8 md:gap-12">
@@ -11,18 +11,6 @@ const Navbar = () => {
           BitTree<span className="text-amber-400 text-3xl leading-none">.</span>
         </Link>
 
-        {/* Navigation Items */}
-        <div className="hidden lg:flex items-center gap-1">
-          {["Products", "Templates", "Marketplace", "Learn", "Pricing"].map((item) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className="px-4 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-700/50 text-sm font-semibold transition-all"
-            >
-              {item}
-            </a>
-          ))}
-        </div>
       </div>
 
       {/* Right Section: Auth Action Buttons */}

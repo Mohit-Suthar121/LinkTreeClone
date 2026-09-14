@@ -1,25 +1,19 @@
 "use client"
-import Image from 'next/image';
 import React, { useEffect, useState, use } from 'react';
+import Image from 'next/image';
 import LinkButtons from '../../components/LinkButtons';
-import LoadingScreen from '../../components/LoadingScreen'
-import CopySvg from '../../components/CopySvg'
-import { ToastContainer, toast,Bounce } from 'react-toastify';
+import LoadingScreen from '../../components/LoadingScreen';
+import { ToastContainer, toast, Bounce } from 'react-toastify';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { Copy, Sparkles, Check } from 'lucide-react';
+
 const Page = ({ params }) => {
+    const [copied, setCopied] = useState(false);
+    
+    // React 19 / Next.js async params resolution
+    const resolvedParams = use(params);
+    const userprofile = resolvedParams?.userprofile;
 
-    const notify = () => toast.success('Copied to Clipboard!', {
-        position: "top-right",
-        autoClose: 5000,
-        hideProgressBar: false,
-        closeOnClick: false,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: "dark",
-        transition: Bounce,
-    });;
-
-    const { userprofile } = use(params);
     const [userData, setUserData] = useState({
         username: "",
         imageurl: "",
@@ -28,103 +22,156 @@ const Page = ({ params }) => {
     });
     const [isDataFetched, setIsDataFetched] = useState(false);
 
+    // Spring Physics 3D Motion
+    const mouseX = useMotionValue(0);
+    const mouseY = useMotionValue(0);
+
+    const springConfig = { damping: 20, stiffness: 200 };
+    const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [12, -12]), springConfig);
+    const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-12, 12]), springConfig);
+
+    const notify = () => toast.success('Copied to Clipboard!', {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        theme: "dark",
+        transition: Bounce,
+    });
 
     async function fetchData() {
-
-        const res = await fetch(`/api/getdata/${userprofile}`);
-        const data = await res.json();
-        console.log("The data which came from the backend is: ", data)
-        setUserData(data);
-        setIsDataFetched(true);
+        try {
+            const res = await fetch(`/api/getdata/${userprofile}`);
+            const data = await res.json();
+            setUserData(data);
+            setIsDataFetched(true);
+        } catch (error) {
+            console.error("Failed to load user profile", error);
+        }
     }
 
     useEffect(() => {
-        fetchData();
-    }, [])
+        if (userprofile) fetchData();
+    }, [userprofile]);
 
-    async function handleCopy(text) {
-        await navigator.clipboard.writeText(window.location.href)
-        notify()
+    const handleMouseMove = (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const width = rect.width;
+        const height = rect.height;
+        const mouseXPos = e.clientX - rect.left;
+        const mouseYPos = e.clientY - rect.top;
 
+        mouseX.set(mouseXPos / width - 0.5);
+        mouseY.set(mouseYPos / height - 0.5);
+    };
+
+    const handleMouseLeave = () => {
+        mouseX.set(0);
+        mouseY.set(0);
+    };
+
+    async function handleCopy() {
+        await navigator.clipboard.writeText(window.location.href);
+        setCopied(true);
+        notify();
+        setTimeout(() => setCopied(false), 2000);
     }
 
     if (!isDataFetched) return <LoadingScreen />;
+
     return (
 
-        <div className='relative w-full min-h-screen pt-16 pb-10 bg-[#9800ff] bg-gradient-to-b from-[#9800ff] to-[#7a00cc] flex justify-center px-4 '>
+        <div className="relative min-h-screen w-full bg-slate-950 text-slate-100 flex items-center justify-center p-4 overflow-hidden selection:bg-amber-500/30 selection:text-amber-200">
+            
+            {/* Ambient Background Glows */}
+            <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[120px] pointer-events-none" />
+            <div className="absolute bottom-10 right-10 w-80 h-80 bg-amber-600/10 rounded-full blur-[100px] pointer-events-none" />
 
-            <div className="profilesection w-full max-w-md h-fit flex flex-col items-center gap-8 p-8 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl">
+            {/* 3D Motion Profile Card */}
+            <motion.div
+                onMouseMove={handleMouseMove}
+                onMouseLeave={handleMouseLeave}
+                style={{
+                    rotateX,
+                    rotateY,
+                    transformStyle: "preserve-3d",
+                }}
+                className="relative w-full max-w-md bg-slate-900/80 backdrop-blur-xl border border-slate-700/60 p-8 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] group"
+            >
+                {/* Border Highlight Effect */}
+                <div className="absolute inset-0 rounded-3xl border border-amber-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
                 {/* Profile Header */}
-                <div className='flex flex-col justify-center items-center gap-4'>
-                    <div className="profilepicture w-32 h-32 rounded-full border-4 border-[#ff00df] overflow-hidden shadow-lg transform transition hover:scale-105">
-                        {userData?.imageurl && (<Image
-                            width={128}
-                            height={128}
-                            src={userData.imageurl}
-                            alt="Profile"
-                            className="object-cover w-full h-full"
-                        />)}
+                <div className="flex flex-col items-center gap-4 text-center [transform:translateZ(40px)]">
+                    <div className="relative group/avatar">
+                        <div className="absolute -inset-1 bg-gradient-to-r from-amber-500 to-amber-700 rounded-full blur-md opacity-75 group-hover/avatar:opacity-100 transition duration-500" />
+                        <div className="relative w-28 h-28 rounded-full overflow-hidden border-2 border-slate-900 bg-slate-800">
+                            {userData?.imageurl && (
+                                <Image
+                                    src={userData.imageurl}
+                                    alt={userData?.username || "Profile"}
+                                    fill
+                                    className="object-cover"
+                                />
+                            )}
+                        </div>
                     </div>
-                    <div className="text-center">
-                        <h1 className="username font-black tracking-tighter text-3xl text-white">
-                            @{userData?.username}
-                        </h1>
-                        <p className="text-[#d79cff] font-medium uppercase text-xs tracking-widest mt-1">Digital Creator</p>
+
+                    <div>
+                        <div className="flex items-center justify-center gap-1.5">
+                            <h1 className="text-2xl font-bold tracking-tight text-white">
+                                @{userData?.username}
+                            </h1>
+                            <Sparkles className="w-4 h-4 text-amber-400 fill-amber-400/20" />
+                        </div>
+                        <p className="text-xs uppercase tracking-widest text-amber-400 font-medium mt-1">
+                            Digital Creator
+                        </p>
                     </div>
                 </div>
 
                 {/* Bio Section */}
-                <div className="description text-center px-2">
-                    <p className="text-white/90 leading-relaxed text-sm">
+                <div className="mt-5 text-center [transform:translateZ(30px)]">
+                    <p className="text-sm text-slate-300 leading-relaxed font-normal">
                         {userData?.description}
                     </p>
                 </div>
 
-                {/* Raw Link Buttons */}
-                <div className="links w-full pt-2 flex flex-col gap-4 h-62.5 link-container scrollbar-thumb-[#ff00df]/80 hover:scrollbar-thumb-[#ff00df] overflow-y-auto mb-10">
-                    {userData?.links.map((link, index) => (
+                {/* Link Buttons */}
+                <div className="mt-6 flex flex-col gap-3 max-h-72 overflow-y-auto [transform:translateZ(20px)] custom-scrollbar p-4">
+                    {userData?.links?.map((link, index) => (
                         <LinkButtons key={index} linkText={link?.linkText} linkUrl={link?.linkUrl} />
                     ))}
                 </div>
-            </div>
 
-            <div className="copy-link-container fixed max-xl:left-1/2 max-xl:-translate-x-1/2 max-xl:bottom-0 max-xl:top-auto top-1/2 -translate-y-1/2 right-5  w-full max-w-md px-6 flex flex-col items-center gap-3">
+            </motion.div>
 
-                {/* CTA Text Styled to match subheader style */}
-                <span className="text-[#d79cff] font-bold uppercase text-[10px] tracking-[0.2em] drop-shadow-sm">
-                    Share this link with people to connect with you
-                </span>
-
-                <div className="relative copy-link-button w-full h-12 flex justify-between items-center bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl overflow-hidden shadow-2xl group transition-all hover:border-[#ff00df]/50 hover:bg-white/15">
-
-                    <span className="pl-5 text-sm font-medium text-white/70 truncate pr-16">
-                        {window.location.href}
+            {/* Floating Copy Share Widget */}
+            <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="fixed bottom-6 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-auto md:right-8 z-30 w-[calc(100%-2rem)] max-w-sm"
+            >
+                <div className="p-2.5 bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl shadow-xl flex items-center justify-between gap-3">
+                    <span className="pl-3 text-xs text-slate-400 truncate font-mono">
+                        {typeof window !== 'undefined' ? window.location.href : ''}
                     </span>
-
-                    <div onClick={handleCopy} className="absolute right-0 top-0 bottom-0 aspect-square flex justify-center items-center bg-[#ff00df] hover:bg-[#ff00df]/90 cursor-pointer transition-all active:scale-95 shadow-[-10px_0_20px_rgba(0,0,0,0.2)]">
-                        <div className="w-5 h-5 text-white transform group-hover:scale-110 transition-transform">
-                            <CopySvg />
-                        </div>
-                    </div>
+                    <button
+                        onClick={handleCopy}
+                        className="flex items-center gap-1.5 px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs rounded-xl transition-all active:scale-95 shadow-md shadow-amber-500/20 shrink-0"
+                    >
+                        {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copied ? 'Copied' : 'Copy'}
+                    </button>
                 </div>
-            </div>
+            </motion.div>
 
-
-
-            <ToastContainer position="top-right"
-                autoClose={5000}
-                hideProgressBar={false}
-                newestOnTop={false}
-                closeOnClick={false}
-                rtl={false}
-                pauseOnFocusLoss
-                draggable
-                pauseOnHover
-                theme="dark"
-                transition={Bounce} />
+            <ToastContainer position="top-right" autoClose={3000} theme="dark" transition={Bounce} />
         </div>
     );
-}
+};
 
 export default Page;
