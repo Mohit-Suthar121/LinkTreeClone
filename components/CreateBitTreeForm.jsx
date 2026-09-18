@@ -70,7 +70,7 @@ const CreateBitTreeForm = () => {
 
     function handleNewLink() {
         const newLink = {
-            id: crypto.randomUUID(),
+            id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
             linkText: "",
             linkUrl: "",
         };

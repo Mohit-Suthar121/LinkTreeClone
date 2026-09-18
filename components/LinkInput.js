@@ -40,7 +40,7 @@ import "../app/scrollbar.css";
 const PLATFORMS = [
     {
         name: "Instagram",
-        icon: <FaInstagram color="#E1306C" />
+        icon: <FaInstagram color="#E1306C" />,
     },
     {
         name: "YouTube",
@@ -173,6 +173,7 @@ const LinkInput = ({ link, onChange }) => {
         }
     }, [currentIndex])
 
+
     function handleKeyDown(e) {
         if (suggestions.length == 0) return;
         if (e.key === "ArrowDown") {
@@ -192,6 +193,14 @@ const LinkInput = ({ link, onChange }) => {
             
         }
 
+    }
+
+
+    function handlePointerDown(p){
+        setQuery("");
+        setSelectedPlatform(p);
+        onChange(link.id,"linkText", p.name)
+        linkUrlRef.current.focus();
     }
 
     function handleClosePlatform(){
@@ -214,15 +223,19 @@ const LinkInput = ({ link, onChange }) => {
                 />
                 {suggestions.length > 0 && <ul className="absolute z-1000 top-[110%] w-full text-white placeholder:text-slate-500 text-sm min-h-11 outline-none transition-all duration-200 flex  flex-col rounded-xl border border-slate-700/80 overflow-hidden bg-slate-900 max-h-40 overflow-y-auto custom-scrollbar" >
 
-                    {suggestions.map((p, i) => <li key={i}
+                    {suggestions.map((platform, i) => <li key={i}
                         className={`flex items-center w-full flex-1 gap-2 hover:bg-slate-950 cursor-pointer px-4 py-2 ${i === currentIndex && "bg-slate-950"} justify-between group`}
                         ref={(ele) => listRefs.current[i] = ele}
+                        onPointerDown={(p)=>{
+                            p.preventDefault();
+                            handlePointerDown(platform);
+                        }}
                     >
                         <div className="flex gap-2 items-center" >
                             <div className="logo">
-                                {p.icon}
+                                {platform.icon}
                             </div>
-                            <div className="name -translate-y-0.5">{p.name}</div>
+                            <div className="name -translate-y-0.5">{platform.name}</div>
                         </div>
                         {<div className={`group-hover:block ${i === currentIndex ? "block" : "hidden"}`}><MdDone /></div>}
 
