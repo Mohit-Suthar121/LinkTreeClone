@@ -249,7 +249,7 @@ const LinkInput = ({ link, onChange }) => {
 
             </div>}
 
-            {selectedPlatform && <div className="selected-platform flex flex-1 border rounded-xl px-4 items-center justify-between bg-slate-950/50 border-slate-700/80 ">
+            {selectedPlatform && <div className="selected-platform flex h-11 flex-1 border rounded-xl px-4 items-center justify-between bg-slate-950/50 border-slate-700/80 ">
                 <div className="info flex items-center gap-2 ">
                     <div className="icon">
                         {selectedPlatform.icon}
