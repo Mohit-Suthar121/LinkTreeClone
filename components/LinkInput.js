@@ -187,6 +187,7 @@ const LinkInput = ({ link, onChange }) => {
             e.preventDefault();
             setQuery("");
             setSelectedPlatform(suggestions[currentIndex]);
+            onChange(link.id,e.target.name, suggestions[currentIndex].name)
             linkUrlRef.current.focus();
             
         }

@@ -7,6 +7,153 @@ import { ToastContainer, toast, Bounce } from 'react-toastify';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Copy, Sparkles, Check } from 'lucide-react';
 
+import {
+    FaInstagram,
+    FaYoutube,
+    FaGithub,
+    FaLinkedin,
+    FaXTwitter,
+    FaDiscord,
+    FaReddit,
+    FaDev,
+    FaMedium,
+    FaStackOverflow,
+    FaNpm,
+    FaProductHunt,
+    FaGitlab,
+    FaCodepen
+} from "react-icons/fa6";
+
+import {
+    SiLeetcode,
+    SiCodeforces,
+    SiCodechef,
+    SiHackerrank,
+    SiGeeksforgeeks,
+    SiCodingninjas,
+    SiHackerearth,
+    SiKaggle,
+    SiHashnode,
+    SiReplit,
+    SiCodesandbox,
+    SiTopcoder,
+    SiGitea
+} from "react-icons/si";
+import { IoMdClose } from "react-icons/io";
+import { MdDone } from "react-icons/md";
+
+const PLATFORMS = [
+    {
+        name: "Instagram",
+        icon: <FaInstagram color="#E1306C" />
+    },
+    {
+        name: "YouTube",
+        icon: <FaYoutube color="#FF0000" />
+    },
+    {
+        name: "GitHub",
+        icon: <FaGithub color="#FFFFFF" />
+    },
+    {
+        name: "LinkedIn",
+        icon: <FaLinkedin color="#0A66C2" />
+    },
+    {
+        name: "X",
+        icon: <FaXTwitter color="#FFFFFF" />
+    },
+    {
+        name: "Discord",
+        icon: <FaDiscord color="#5865F2" />
+    },
+    {
+        name: "Reddit",
+        icon: <FaReddit color="#FF4500" />
+    },
+    {
+        name: "LeetCode",
+        icon: <SiLeetcode color="#FFA116" />
+    },
+    {
+        name: "Codeforces",
+        icon: <SiCodeforces color="#FFFFFF" />
+    },
+    {
+        name: "CodeChef",
+        icon: <SiCodechef color="#5B4638" />
+    },
+    {
+        name: "HackerRank",
+        icon: <SiHackerrank color="#00EA64" />
+    },
+    {
+        name: "GeeksforGeeks",
+        icon: <SiGeeksforgeeks color="#2F8D46" />
+    },
+    {
+        name: "Coding Ninjas",
+        icon: <SiCodingninjas color="#DD6620" />
+    },
+    {
+        name: "HackerEarth",
+        icon: <SiHackerearth color="#2C3454" />
+    },
+    {
+        name: "Kaggle",
+        icon: <SiKaggle color="#20BEFF" />
+    },
+    {
+        name: "Dev.to",
+        icon: <FaDev color="#FFFFFF" />
+    },
+    {
+        name: "Hashnode",
+        icon: <SiHashnode color="#2962FF" />
+    },
+    {
+        name: "Medium",
+        icon: <FaMedium color="#FFFFFF" />
+    },
+    {
+        name: "Stack Overflow",
+        icon: <FaStackOverflow color="#F48024" />
+    },
+    {
+        name: "npm",
+        icon: <FaNpm color="#CB3837" />
+    },
+    {
+        name: "Product Hunt",
+        icon: <FaProductHunt color="#DA552F" />
+    },
+    {
+        name: "GitLab",
+        icon: <FaGitlab color="#FC6D26" />
+    },
+    {
+        name: "Gitea",
+        icon: <SiGitea color="#609926" />
+    },
+    {
+        name: "CodePen",
+        icon: <FaCodepen color="#FFFFFF" />
+    },
+    {
+        name: "Replit",
+        icon: <SiReplit color="#F26207" />
+    },
+    {
+        name: "CodeSandbox",
+        icon: <SiCodesandbox color="#FFFFFF" />
+    },
+    {
+        name: "Topcoder",
+        icon: <SiTopcoder color="#29A8E0" />
+    },
+];
+
+
 const Page = ({ params }) => {
     const [copied, setCopied] = useState(false);
     
@@ -45,6 +192,7 @@ const Page = ({ params }) => {
         try {
             const res = await fetch(`/api/getdata/${userprofile}`);
             const data = await res.json();
+            console.log("the user data is: ",data); 
             setUserData(data);
             setIsDataFetched(true);
         } catch (error) {
@@ -141,8 +289,9 @@ const Page = ({ params }) => {
 
                 {/* Link Buttons */}
                 <div className="mt-6 flex flex-col gap-3 max-h-72 overflow-y-auto [transform:translateZ(20px)] custom-scrollbar p-4">
+                    
                     {userData?.links?.map((link, index) => (
-                        <LinkButtons key={index} linkText={link?.linkText} linkUrl={link?.linkUrl} />
+                        <LinkButtons key={index} linkText={link?.linkText} linkUrl={link?.linkUrl} logo={(PLATFORMS.find((p)=>p.name===link.linkText)).icon} />
                     ))}
                 </div>
 

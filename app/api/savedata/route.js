@@ -1,4 +1,5 @@
-import User from '@/models/bitTreeSchema.js'
+
+import bitTree from '@/models/bitTreeSchema.js'
 import connectDb from '../../../lib/BitTreeDb';
 import { NextResponse } from 'next/server';
 export async function POST(req) {
@@ -7,7 +8,7 @@ export async function POST(req) {
         console.log("Data received successfully and the data is: ", data);
         await connectDb();
 
-        const toAddData = new User({
+        const toAddData = new bitTree({
             username: data.username,
             links: data.links,
             imageurl: data.imageurl,

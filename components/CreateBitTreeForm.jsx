@@ -84,7 +84,11 @@ const CreateBitTreeForm = () => {
                 item.id === userid ? { ...item, [name]: value } : item
             )
         );
+        
     }
+    useEffect(()=>{
+        console.log(userLinks)
+    },[userLinks])
 
     async function handleSave(data) {
         setIsLoading(true);
