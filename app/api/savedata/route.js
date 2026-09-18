@@ -14,6 +14,7 @@ export async function POST(req) {
             imageurl: data.imageurl,
             description: data.description,
         })
+        
         await toAddData.save();
         console.log("new user created and the user is: ", toAddData);
         return NextResponse.json({
