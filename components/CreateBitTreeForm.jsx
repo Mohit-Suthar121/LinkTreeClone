@@ -191,10 +191,15 @@ const CreateBitTreeForm = () => {
                                 Add Links
                             </label>
 
-                            <div className="flex flex-col gap-3 max-h-80 overflow-y-auto bg-slate-900/60 border-2 border-slate-700/60 p-4 rounded-2xl scrollbar-thin scrollbar-thumb-slate-700">
-                                {userLinks.map((link) => (
-                                    <div key={link.id} className="transition-all duration-200">
-                                        <LinkInput onChange={updateLink} link={link} />
+                            <div className="flex flex-col gap-3 max-h-80 bg-slate-900/60 border-2 border-slate-700/60 p-4 rounded-2xl scrollbar-thin scrollbar-thumb-slate-700">
+                                {userLinks.map((link, index) => (
+                                    <div key={link.id} className="transition-all duration-200 flex items-center gap-3">
+                                        <span className="shrink-0 flex items-center justify-center w-7 h-7 rounded-full bg-slate-800 border border-slate-700 text-amber-400 font-bold text-xs">
+                                            #{index + 1}
+                                        </span>
+                                        <div className="grow">
+                                            <LinkInput onChange={updateLink} link={link} />
+                                        </div>
                                     </div>
                                 ))}
 
@@ -304,4 +309,4 @@ const CreateBitTreeForm = () => {
     );
 }
 
-export default CreateBitTreeForm
+export default CreateBitTreeForm;
